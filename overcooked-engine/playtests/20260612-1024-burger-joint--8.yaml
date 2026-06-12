@@ -1,0 +1,332 @@
+timestamp: '2026-06-12T14:24:33.330Z'
+rules_file: burger-joint.yaml
+score: -8
+end_reason: time
+stats:
+  score: -8
+  succeeded: 2
+  failed: 0
+  tips: 2
+notes: ''
+log:
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: classic-burger
+    detail: start_with
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: cheese-burger
+    detail: start_with
+  - t: 18
+    kind: spawn
+    queue: orders
+    card: cheese-burger
+  - t: 36
+    kind: spawn
+    queue: orders
+    card: classic-burger
+  - t: 36.7
+    kind: pause
+  - t: 36.7
+    kind: resume
+  - t: 41
+    kind: effect
+    queue: orders
+    card: cheese-burger
+    detail: '{"tips":1}'
+  - t: 41
+    kind: complete
+    queue: orders
+    card: cheese-burger
+    points: 14
+  - t: 41.4
+    kind: effect
+    queue: orders
+    card: cheese-burger
+    detail: '{"tips":1}'
+  - t: 41.4
+    kind: complete
+    queue: orders
+    card: cheese-burger
+    points: 14
+  - t: 52.6
+    kind: effect
+    detail: time -10s
+  - t: 62.8
+    kind: effect
+    detail: time -10s
+  - t: 62.9
+    kind: spawn
+    queue: orders
+    card: double-burger
+  - t: 72.9
+    kind: effect
+    detail: time -10s
+  - t: 73
+    kind: spawn
+    queue: orders
+    card: classic-burger
+  - t: 83.1
+    kind: effect
+    detail: time -10s
+  - t: 93.3
+    kind: effect
+    detail: time -10s
+  - t: 93.4
+    kind: queue_full
+    queue: orders
+    card: cheese-burger
+  - t: 93.4
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 93.4
+    kind: drop
+    queue: orders
+    card: cheese-burger
+  - t: 103.4
+    kind: effect
+    detail: time -10s
+  - t: 113.6
+    kind: effect
+    detail: time -10s
+  - t: 113.7
+    kind: queue_full
+    queue: orders
+    card: cheese-burger
+  - t: 113.7
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 113.7
+    kind: drop
+    queue: orders
+    card: cheese-burger
+  - t: 123.8
+    kind: effect
+    detail: time -10s
+  - t: 134
+    kind: effect
+    detail: time -10s
+  - t: 134.1
+    kind: queue_full
+    queue: orders
+    card: double-burger
+  - t: 134.1
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 134.1
+    kind: drop
+    queue: orders
+    card: double-burger
+  - t: 144.1
+    kind: effect
+    detail: time -10s
+  - t: 144.2
+    kind: queue_full
+    queue: orders
+    card: double-burger
+  - t: 144.2
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 144.2
+    kind: drop
+    queue: orders
+    card: double-burger
+  - t: 154.3
+    kind: effect
+    detail: time -10s
+  - t: 164.5
+    kind: effect
+    detail: time -10s
+  - t: 164.6
+    kind: queue_full
+    queue: orders
+    card: classic-burger
+  - t: 164.6
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 164.6
+    kind: drop
+    queue: orders
+    card: classic-burger
+  - t: 174.7
+    kind: effect
+    detail: time -10s
+  - t: 184.9
+    kind: effect
+    detail: time -10s
+  - t: 185
+    kind: queue_full
+    queue: orders
+    card: classic-burger
+  - t: 185
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 185
+    kind: drop
+    queue: orders
+    card: classic-burger
+  - t: 195.1
+    kind: effect
+    detail: time -10s
+  - t: 205.2
+    kind: effect
+    detail: time -10s
+  - t: 205.3
+    kind: queue_full
+    queue: orders
+    card: veggie-stack
+  - t: 205.3
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 205.3
+    kind: drop
+    queue: orders
+    card: veggie-stack
+  - t: 215.4
+    kind: effect
+    detail: time -10s
+  - t: 225.6
+    kind: effect
+    detail: time -10s
+  - t: 225.7
+    kind: queue_full
+    queue: orders
+    card: veggie-stack
+  - t: 225.7
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 225.7
+    kind: drop
+    queue: orders
+    card: veggie-stack
+  - t: 235.8
+    kind: effect
+    detail: time -10s
+  - t: 235.9
+    kind: queue_full
+    queue: orders
+    card: double-burger
+  - t: 235.9
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 235.9
+    kind: drop
+    queue: orders
+    card: double-burger
+  - t: 246
+    kind: effect
+    detail: time -10s
+  - t: 256.3
+    kind: effect
+    detail: time -10s
+  - t: 256.4
+    kind: queue_full
+    queue: orders
+    card: veggie-stack
+  - t: 256.4
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 256.4
+    kind: drop
+    queue: orders
+    card: veggie-stack
+  - t: 268.1
+    kind: effect
+    detail: time -10s
+  - t: 278.7
+    kind: effect
+    detail: time -10s
+  - t: 278.8
+    kind: queue_full
+    queue: orders
+    card: cheese-burger
+  - t: 278.8
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 278.8
+    kind: drop
+    queue: orders
+    card: cheese-burger
+  - t: 289.3
+    kind: effect
+    detail: time -10s
+  - t: 289.4
+    kind: queue_full
+    queue: orders
+    card: veggie-stack
+  - t: 289.4
+    kind: effect
+    queue: orders
+    detail: queue full → score -3
+  - t: 289.4
+    kind: drop
+    queue: orders
+    card: veggie-stack
+  - t: 300
+    kind: effect
+    detail: time -10s
+  - t: 300.1
+    kind: end
+    detail: time
+ruleset: |
+  # Burger Joint v2 — rebuilt around ping-pong-ball ingredients and the
+  # minimal-playtest station model. All orders need chop + cook + plate.
+  title: "Burger Joint"
+  duration: 300
+  stats:
+    - { name: tips, label: "Tips", initial: 0 }
+  queues:
+    - id: orders
+      size: 4
+      on_full: lose_points
+      on_full_points: 3
+      start_with:
+        from: burger-joint-orders.yaml
+        cards: [classic-burger, cheese-burger]
+    - id: events
+      size: 2
+      on_full: drop
+  rules:
+    - icon_row: [red, Beef, arrow, CHOP, arrow, COOK]
+    - icon_row: [white, Bun, arrow, CHOP, arrow, COOK]
+    - icon_row: [green, Veggie, arrow, CHOP, arrow, COOK]
+    - icon_row: [yellow, Cheese, arrow, CHOP]
+    - text: "Chop 30s · Cook 60s · Wash 10s"
+    - text: "Cheese tips extra"
+  triggers:
+    - kind: interval
+      every: 18
+      deck: burger-joint-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn order"
+      deck: burger-joint-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn event"
+      deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+      queue: events
+    # Auto-spawn events on a timer.
+    # - kind: interval
+    #   every: 50
+    #   deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+    #   queue: events
+    # Crank up the difficulty by swapping the decks above for the advanced set,
+    # or add a slower second source:
+    # - kind: interval
+    #   every: 90
+    #   deck: [advanced-fires.yaml, advanced-obstacles.yaml, advanced-quests.yaml]
+    #   queue: events

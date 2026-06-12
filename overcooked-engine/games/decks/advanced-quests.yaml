@@ -1,0 +1,84 @@
+# Advanced quests: harder challenges, bigger rewards.
+defaults:
+  type: event
+cards:
+  - id: sync-cook
+    title: Synchronized cooking
+    text_before_acknowledge: 90-second window opens on acknowledge.
+    text: |
+      Complete two orders within 5 seconds of each other.
+      Press Complete the moment the second one goes out → +10.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 90
+    on_complete:
+      stat_change: { score: 10 }
+
+  - id: combo-rush
+    title: Combo rush
+    text_before_acknowledge: All three colors.
+    text: |
+      Complete a 3-ingredient order (red + green + yellow) in 90s.
+      Press Complete → +12.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 90
+    on_complete:
+      stat_change: { score: 12 }
+
+  - id: relay-cook
+    title: Recipe relay
+    text_before_acknowledge: Pick one open order.
+    text: |
+      Each player does exactly one stage (chop / cook / plate)
+      of that order — no helping. Press Complete when it's delivered → +10.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 90
+    on_complete:
+      stat_change: { score: 10 }
+
+  - id: triple-toss
+    title: Triple toss
+    text_before_acknowledge: |
+      Three balls between three players. (For 2-player game: 2 balls.)
+    text: |
+      Keep all balls in the air with at least one toss per player,
+      no drops, for 30 seconds straight. Press Complete → +8.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 60
+    on_complete:
+      stat_change: { score: 8 }
+
+  - id: silent-service
+    title: Silent service
+    text_before_acknowledge: No talking starts now.
+    text: |
+      Complete any 2 orders in 90s with zero verbal communication.
+      Press Complete on the second one → +10.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 90
+    on_complete:
+      stat_change: { score: 10 }
+
+  - id: blindfold-plate
+    title: Blindfold plating
+    text_before_acknowledge: |
+      Pick one player. They close their eyes (or use a blindfold).
+    text: |
+      That player plates the next order with eyes closed —
+      teammates can only give verbal directions. Press Complete on
+      successful delivery → +10.
+    color: blue
+    acknowledge: true
+    complete: true
+    countdown: 90
+    on_complete:
+      stat_change: { score: 10 }

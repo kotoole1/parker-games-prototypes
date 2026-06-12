@@ -1,0 +1,52 @@
+# Quests: do the thing and press Complete for the reward.
+# If the timer runs out first, no reward (and no penalty).
+defaults:
+  type: event
+cards:
+  - id: speed-run
+    title: Speed run — 2 orders in 60s
+    text: |
+      Complete any 2 orders in the next 60s. Press Complete on this
+      card the moment the second order goes out → +6.
+    color: blue
+    complete: true
+    countdown: 60
+    weight: 1.0
+    on_complete:
+      stat_change: { score: 6 }
+
+  - id: clean-sweep
+    title: Clean sweep
+    text: |
+      Get the sink to zero dirty plates within 60s.
+      Press Complete when it's empty → +3.
+    color: blue
+    complete: true
+    countdown: 60
+    weight: 0.0
+    on_complete:
+      stat_change: { score: 3 }
+
+  - id: stack-em
+    title: Stack 'em
+    text: |
+      Stack 5 clean plates at the rack within 60s. Press Complete → +5.
+    color: blue
+    complete: true
+    countdown: 60
+    weight: 0.0
+    on_complete:
+      stat_change: { score: 5 }
+
+  - id: hot-potato
+    title: Hot potato
+    text: |
+      Players: toss ANY one ball between each other (must touch ALL
+      PLAYERS TWICE) without dropping.
+      press Complete → +4.
+    color: blue
+    complete: true
+    countdown: 45
+    weight: 1.0
+    on_complete:
+      stat_change: { score: 4 }

@@ -1,0 +1,88 @@
+:root {
+  --bg: #1a1d23;
+  --bg-soft: #232730;
+  --bg-card: #2a2f3a;
+  --fg: #ecedf0;
+  --fg-soft: #a3a8b3;
+  --fg-dim: #6c727d;
+  --accent: #6fb7ff;
+  --good: #58c97a;
+  --bad: #e15a5a;
+  --warn: #e7a94a;
+  /* Event card palette — soft, slightly muted to match the rest of the chrome.
+     Card YAML references these by name via the `color:` field. */
+  --evt-red: #a63b3b;
+  --evt-orange: #bb7a2d;
+  --evt-yellow: #c8a23a;
+  --evt-green: #2f7a4d;
+  --evt-blue: #3b7aa6;
+  --evt-purple: #7a3b8a;
+  --evt-slate: #3a3f4d;
+  --radius: 12px;
+  --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid #3b4150;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.05s ease;
+}
+button:hover {
+  background: #353b48;
+}
+button:active {
+  transform: translateY(1px);
+}
+button.subtle {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-dim);
+}
+button.subtle:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--fg-soft);
+}
+button.primary {
+  background: linear-gradient(180deg, #4d8cff 0%, #2f6bd6 100%);
+  border-color: #2f6bd6;
+  color: white;
+  font-weight: 600;
+}
+button.primary:hover {
+  background: linear-gradient(180deg, #5b96ff 0%, #3a75df 100%);
+}
+button.danger.subtle:hover {
+  color: var(--bad);
+}
+
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg-soft);
+  border: 1px solid #3b4150;
+  border-radius: 8px;
+  padding: 0.6rem;
+  resize: vertical;
+  min-height: 6rem;
+  width: 100%;
+}

@@ -1,0 +1,224 @@
+timestamp: '2026-06-12T17:25:08.836Z'
+rules_file: gregs-diner.yaml
+score: 0
+end_reason: time
+stats:
+  score: 0
+  succeeded: 0
+  failed: 14
+  tips: 0
+notes: ''
+log:
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: simple-salad
+    detail: start_with
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: onion-soup
+    detail: start_with
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: burger
+    detail: start_with
+  - t: 25
+    kind: spawn
+    queue: orders
+    card: simple-salad
+  - t: 50
+    kind: queue_full
+    queue: orders
+    card: simple-salad
+  - t: 50
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: forced out by full queue
+  - t: 50
+    kind: spawn
+    queue: orders
+    card: simple-salad
+  - t: 75
+    kind: queue_full
+    queue: orders
+    card: combo-plate
+  - t: 75
+    kind: fail
+    queue: orders
+    card: onion-soup
+    detail: forced out by full queue
+  - t: 75
+    kind: spawn
+    queue: orders
+    card: combo-plate
+  - t: 85.1
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 100
+    kind: spawn
+    queue: orders
+    card: burger
+  - t: 110
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 120
+    kind: fail
+    queue: orders
+    card: burger
+    detail: countdown expired
+  - t: 125
+    kind: spawn
+    queue: orders
+    card: fish-wrap
+  - t: 150
+    kind: spawn
+    queue: orders
+    card: combo-plate
+  - t: 175
+    kind: queue_full
+    queue: orders
+    card: simple-salad
+  - t: 175
+    kind: fail
+    queue: orders
+    card: fish-wrap
+    detail: forced out by full queue
+  - t: 175
+    kind: spawn
+    queue: orders
+    card: simple-salad
+  - t: 200
+    kind: queue_full
+    queue: orders
+    card: burger
+  - t: 200
+    kind: fail
+    queue: orders
+    card: burger
+    detail: forced out by full queue
+  - t: 200
+    kind: spawn
+    queue: orders
+    card: burger
+  - t: 225
+    kind: fail
+    queue: orders
+    card: combo-plate
+    detail: countdown expired
+  - t: 225
+    kind: spawn
+    queue: orders
+    card: burger
+  - t: 235.1
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 250
+    kind: spawn
+    queue: orders
+    card: simple-salad
+  - t: 275
+    kind: queue_full
+    queue: orders
+    card: simple-salad
+  - t: 275
+    kind: fail
+    queue: orders
+    card: combo-plate
+    detail: forced out by full queue
+  - t: 275
+    kind: spawn
+    queue: orders
+    card: simple-salad
+  - t: 300
+    kind: queue_full
+    queue: orders
+    card: fish-wrap
+  - t: 300
+    kind: fail
+    queue: orders
+    card: burger
+    detail: forced out by full queue
+  - t: 300
+    kind: spawn
+    queue: orders
+    card: fish-wrap
+  - t: 310
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 320
+    kind: fail
+    queue: orders
+    card: burger
+    detail: countdown expired
+  - t: 325
+    kind: spawn
+    queue: orders
+    card: onion-soup
+  - t: 335
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 350
+    kind: spawn
+    queue: orders
+    card: onion-soup
+  - t: 360
+    kind: end
+    detail: time
+ruleset: |
+  # Full minimal-playtest spec: 5 recipes, the stations from the design doc,
+  # ping-pong-ball ingredients, solo-cup plates. Drop in events when ready.
+  title: "Greg's Diner"
+  duration: 360
+  stats:
+    - { name: tips, label: "Tips", initial: 0 }
+  queues:
+    - id: orders
+      size: 4
+      on_full: fail_oldest
+      start_with:
+        from: simple-diner-orders.yaml
+        cards: [simple-salad, onion-soup, burger]
+    - id: events
+      size: 2
+      on_full: drop
+  rules:
+    # Per-ingredient process pills (lowercase tokens → icons; uppercase → text).
+    - icon_row: [red, Tomato, arrow, CHOP]
+    - icon_row: [green, Lettuce, arrow, CHOP]
+    - icon_row: [yellow, Onion, arrow, CHOP, arrow, COOK]
+    - icon_row: [blue, Fish, arrow, CHOP, arrow, COOK]
+    - icon_row: [white, Bun]
+    - text: "Chop 30s · Cook 60s (≤3 balls) · Wash 10s"
+    - text: "One item per hand"
+  triggers:
+    - kind: interval
+      every: 25
+      deck: simple-diner-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn order"
+      deck: simple-diner-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn event"
+      deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+      queue: events
+    # Time-based events: shuffle one fire / obstacle / quest in. Uncomment after
+    # a few rounds when the base game feels solid.
+    # - kind: interval
+    #   every: 75
+    #   deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+    #   queue: events

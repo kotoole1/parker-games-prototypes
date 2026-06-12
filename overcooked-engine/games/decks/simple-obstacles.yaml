@@ -1,0 +1,71 @@
+# Obstacles: annoy until timeout. No complete button — you just live with it.
+defaults:
+  type: event
+cards:
+  - id: slippery-floor
+    title: Slippery floor
+    text_before_acknowledge: Kitchen just got slick.
+    text: |
+      Everyone walks heel-to-toe (one foot directly in front of the other)
+      for the next 45 seconds.
+    color: orange
+    weight: 0.0
+    acknowledge: true
+    countdown: 45
+
+  - id: sticky-feet
+    title: Sticky feet
+    text_before_acknowledge: |
+      One player picks a tile/spot on the floor.
+    text: |
+      For 30 seconds, that player must keep at least one foot
+      touching that spot at all times. Other players are normal.
+    color: orange
+    weight: 1.0
+    acknowledge: true
+    countdown: 30
+
+  - id: one-handed
+    title: One hand tied
+    text_before_acknowledge: Pick one player — by table consensus.
+    text: |
+      That player uses one hand only for 60 seconds. Other hand
+      stays in a pocket or behind the back.
+    color: orange
+    weight: 0.0
+    acknowledge: true
+    countdown: 60
+
+  - id: whisper-mode
+    title: Quiet kitchen
+    text_before_acknowledge: The boss is on a call.
+    text: |
+      No talking for 30 seconds.
+      If caught talking → freeze for 5s where you stand.
+    color: orange
+    weight: 0.0
+    acknowledge: true
+    countdown: 30
+
+  - id: counter-clutter
+    title: Counter clutter
+    text_before_acknowledge: |
+      Grab 3 random objects from around the room (not game pieces) and
+      put them on the prep counter.
+    text: |
+      Those 3 objects stay there for 45 seconds — work around them.
+    weight: 0.0
+    color: orange
+    acknowledge: true
+    countdown: 45
+
+  - id: chair-zone
+    title: Open the door!
+    text_before_acknowledge: |
+      Block the path.
+    text: |
+      For 60 seconds you can't walk through that. Walk around couch.
+    weight: 1.0
+    color: orange
+    acknowledge: true
+    countdown: 60

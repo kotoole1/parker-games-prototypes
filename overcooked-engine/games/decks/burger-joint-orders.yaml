@@ -1,0 +1,26 @@
+defaults:
+  type: order
+cards:
+  - id: classic-burger
+    title: Classic Burger
+    ingredients: [red, white]
+    countdown: 90
+    points: 10
+  - id: cheese-burger
+    title: Cheese Burger
+    ingredients: [red, yellow, white]
+    countdown: 100
+    points: 14
+    on_complete:
+      stat_change:
+        tips: 1
+  - id: veggie-stack
+    title: Veggie Stack
+    ingredients: [green, green, white]
+    countdown: 90
+    points: 12
+  - id: double-burger
+    title: Double Burger
+    ingredients: [red, red, white]
+    countdown: 110
+    points: 15

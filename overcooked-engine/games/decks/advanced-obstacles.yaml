@@ -1,0 +1,51 @@
+# Advanced obstacles: longer or weirder. Still no complete — just endure.
+defaults:
+  type: event
+cards:
+  - id: backwards-day
+    title: Backwards day
+    text_before_acknowledge: New union rule.
+    text: |
+      Everyone walks backward for the next 45 seconds.
+    color: orange
+    acknowledge: true
+    countdown: 45
+    on_timer:
+      replace_with:
+        type: event
+        title: Ever forward
+        color: green
+        text_before_acknowledge: You may now walk forwards.
+        acknowledge: true
+
+  - id: buddy-system
+    title: Buddy system
+    text_before_acknowledge: |
+      Pair up — pick which two players
+    text: |
+      Paired players must hold hands for 60 seconds.
+    color: orange
+    acknowledge: true
+    countdown: 60
+
+  - id: musical-shift
+    title: Theme music
+    text_before_acknowledge: |
+      One player starts singing a steady song with a beat.
+    text: |
+      For 90 seconds, every action (one step, one pick-up, one drop)
+      must land on a beat.
+    color: orange
+    acknowledge: true
+    countdown: 90
+
+  - id: sticky-feet
+    title: Sticky feet
+    text_before_acknowledge: |
+      One player picks a tile/spot on the floor.
+    text: |
+      For 30 seconds, that player must keep at least one foot
+      touching that spot at all times. Other players are normal.
+    color: orange
+    acknowledge: true
+    countdown: 30

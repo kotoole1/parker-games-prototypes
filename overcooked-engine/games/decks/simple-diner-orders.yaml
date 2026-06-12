@@ -1,0 +1,28 @@
+defaults:
+  type: order
+cards:
+  - id: simple-salad
+    title: Simple Salad
+    ingredients: [green, red]
+    countdown: 60
+    points: 10
+  - id: onion-soup
+    title: Onion Soup
+    ingredients: [yellow, yellow]
+    countdown: 100
+    points: 15
+  - id: burger
+    title: Burger
+    ingredients: [white, red]
+    countdown: 120
+    points: 20
+  - id: fish-wrap
+    title: Fish Wrap
+    ingredients: [blue, white]
+    countdown: 120
+    points: 20
+  - id: combo-plate
+    title: Combo Plate
+    ingredients: [red, green, yellow]
+    countdown: 150
+    points: 30

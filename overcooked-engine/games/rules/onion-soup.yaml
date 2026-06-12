@@ -1,0 +1,45 @@
+# Minimal Overcooked: one recipe, no events, no fanfare.
+# Use this to test station timing and how the room flows before adding
+# any of the spicy stuff.
+title: "Onion Soup (minimal)"
+duration: 180
+queues:
+  - id: orders
+    size: 4
+    on_full: drop
+    start_with:
+      from: onion-soup-orders.yaml
+      random: 2
+  - id: events
+    size: 4
+    on_full: drop
+rules:
+  # Process pills: one per ingredient color. Mix icons and text freely; uppercase
+  # tokens render as text labels, lowercase tokens resolve to icons.
+  - icon_row: [yellow, Onion, arrow, CHOP, arrow, COOK]
+  - icon_row: [Green, Lettuce, arrow, CHOP]
+  - icon_row: [Red, Tomato, arrow, CHOP]
+  - text: "NO MOVING WITH INGREDIENTS"
+  # Tomato + potato variants
+  # - icon_row: [red, Tomato, arrow, CHOP, arrow, COOK]
+  # - icon_row: [white, Potato, arrow, CHOP, arrow, COOK]
+  - text: "Chop 10s · Cook 20s"
+triggers:
+  - kind: interval
+    every: 30
+    deck: onion-soup-orders.yaml
+    queue: orders
+  - kind: button
+    label: "Spawn order"
+    deck: onion-soup-orders.yaml
+    queue: orders
+  - kind: button
+    label: "Spawn event"
+    deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+    queue: events
+
+  # Drop-in event source: shuffle one fire, one obstacle, one quest per event.
+  - kind: interval
+    every: 60
+    deck: [simple-obstacles.yaml]
+    queue: events

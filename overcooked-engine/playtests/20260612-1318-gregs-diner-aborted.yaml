@@ -1,0 +1,147 @@
+timestamp: '2026-06-12T17:18:30.794Z'
+rules_file: gregs-diner.yaml
+score: aborted
+end_reason: aborted
+stats:
+  score: 34
+  succeeded: 2
+  failed: 2
+  tips: 0
+notes: hgfgfxfgds
+log:
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: simple-salad
+    detail: start_with
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: onion-soup
+    detail: start_with
+  - t: 0
+    kind: spawn
+    queue: orders
+    card: burger
+    detail: start_with
+  - t: 14.9
+    kind: complete
+    queue: orders
+    card: onion-soup
+    points: 15
+  - t: 25
+    kind: spawn
+    queue: orders
+    card: onion-soup
+  - t: 27.2
+    kind: pause
+  - t: 27.2
+    kind: resume
+  - t: 39.8
+    kind: complete
+    queue: orders
+    card: onion-soup
+    points: 15
+  - t: 48.41
+    kind: spawn
+    queue: events
+    card: hot-potato
+  - t: 50
+    kind: spawn
+    queue: orders
+    card: onion-soup
+  - t: 60
+    kind: fail
+    queue: orders
+    card: simple-salad
+    detail: countdown expired
+  - t: 75
+    kind: spawn
+    queue: orders
+    card: onion-soup
+  - t: 78.61
+    kind: effect
+    queue: events
+    card: hot-potato
+    detail: '{"score":4}'
+  - t: 78.61
+    kind: complete
+    queue: events
+    card: hot-potato
+  - t: 97.2
+    kind: effect
+    detail: time -10s
+  - t: 107.4
+    kind: effect
+    detail: time -10s
+  - t: 107.5
+    kind: spawn
+    queue: orders
+    card: burger
+  - t: 117.5
+    kind: effect
+    detail: time -10s
+  - t: 127.7
+    kind: effect
+    detail: time -10s
+  - t: 127.8
+    kind: queue_full
+    queue: orders
+    card: combo-plate
+  - t: 127.8
+    kind: fail
+    queue: orders
+    card: onion-soup
+    detail: forced out by full queue
+  - t: 127.8
+    kind: spawn
+    queue: orders
+    card: combo-plate
+  - t: 128.9
+    kind: end
+    detail: aborted
+ruleset: |
+  # Full minimal-playtest spec: 5 recipes, the stations from the design doc,
+  # ping-pong-ball ingredients, solo-cup plates. Drop in events when ready.
+  title: "Greg's Diner"
+  duration: 360
+  stats:
+    - { name: tips, label: "Tips", initial: 0 }
+  queues:
+    - id: orders
+      size: 4
+      on_full: fail_oldest
+      start_with:
+        from: simple-diner-orders.yaml
+        cards: [simple-salad, onion-soup, burger]
+    - id: events
+      size: 2
+      on_full: drop
+  rules:
+    # Per-ingredient process pills (lowercase tokens → icons; uppercase → text).
+    - icon_row: [red, Tomato, arrow, CHOP]
+    - icon_row: [green, Lettuce, arrow, CHOP]
+    - icon_row: [yellow, Onion, arrow, CHOP, arrow, COOK]
+    - icon_row: [blue, Fish, arrow, CHOP, arrow, COOK]
+    - icon_row: [white, Bun]
+    - text: "Chop 30s · Cook 60s (≤3 balls) · Wash 10s"
+    - text: "One item per hand"
+  triggers:
+    - kind: interval
+      every: 25
+      deck: simple-diner-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn order"
+      deck: simple-diner-orders.yaml
+      queue: orders
+    - kind: button
+      label: "Spawn event"
+      deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+      queue: events
+    # Time-based events: shuffle one fire / obstacle / quest in. Uncomment after
+    # a few rounds when the base game feels solid.
+    # - kind: interval
+    #   every: 75
+    #   deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+    #   queue: events

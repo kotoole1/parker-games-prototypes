@@ -1,0 +1,27 @@
+scripted: true
+defaults:
+  type: order
+cards:
+  - id: onion-soup
+    title: Onion Soup
+    ingredients: [yellow, yellow]
+    countdown: 1000
+    points: 15
+  - id: salad
+    title: Salad
+    ingredients: [green, red]
+    countdown: 1000
+    points: 10
+# Soup variants
+#  - id: tomato-soup
+#    title: Tomato Soup
+#    ingredients: [red, red]
+#    countdown: 100
+#    points: 15
+#  - id: potato-soup
+#    title: Potato Soup
+#    ingredients: [white, white]
+#    countdown: 100
+#    points: 15
+
+

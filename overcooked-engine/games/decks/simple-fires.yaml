@@ -1,0 +1,58 @@
+# Fires: deal with them before the timer runs out, or pay a price.
+# Players clear them with the Complete button; on_timer is the penalty if they don't.
+defaults:
+  type: event
+cards:
+  - id: oven-on-fire
+    title: Oven on fire!
+    text_before_acknowledge: STOP Delete every ball on the stove right now.
+    text: |
+      Stove is disabled. Two players: clap above the stove
+      ten times in unison.
+    color: red
+    acknowledge: true
+    complete: true
+    countdown: 45
+    on_timer:
+      stat_change: { score: -8 }
+      replace_with:
+        type: event
+        title: Stove back online
+        color: green
+        text_before_acknowledge: Stove is back. You ate the loss.
+        acknowledge: true
+    on_complete:
+      replace_with:
+        type: event
+        title: Fire out
+        color: green
+        text_before_acknowledge: Stove back online — get cooking.
+        acknowledge: true
+
+  - id: spilled-balls
+    title: Spilled ingredients!
+    text: |
+      Knock 4 balls onto the floor — toss them anywhere in the room.
+    color: red
+    complete: true
+
+  - id: dirty-plate-pileup
+    title: Grease spill!
+    text: |
+      Move every clean plate from the rack to the sink (they're "dirty" now).
+    color: red
+    complete: true
+
+  - id: cutting-board-grime
+    title: Cutting board needs scrubbing
+    text_before_acknowledge: |
+      One player must touch the cutting board with both hands.
+    text: |
+      Hold both hands flat on the cutting board for 15 continuous seconds.
+      Lift either hand → start over. Press Complete when done.
+    color: red
+    acknowledge: true
+    complete: true
+    countdown: 40
+    on_timer:
+      stat_change: { score: -4 }

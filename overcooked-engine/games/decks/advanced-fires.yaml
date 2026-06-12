@@ -1,0 +1,66 @@
+# Advanced fires: nastier penalties, harder to clear.
+defaults:
+  type: event
+cards:
+  - id: health-inspector
+    title: Health inspector!
+    text_before_acknowledge: Freeze. Everyone. Right now.
+    text: |
+      STOP. Nobody moves for 20 seconds. Order/event timers keep
+      running. If anyone breaks, press Complete to abandon — lose 10 points.
+    color: purple
+    acknowledge: true
+    complete: true
+    countdown: 20
+    on_timer:
+      stat_change: { score: 3 }
+      replace_with:
+        type: event
+        title: Inspector left
+        color: green
+        text_before_acknowledge: Back to work — and +3 for the pass.
+        acknowledge: true
+    on_complete:
+      stat_change: { score: -10 }
+      replace_with:
+        type: event
+        title: Inspector fined you
+        color: red
+        text_before_acknowledge: Hope it was worth it.
+        acknowledge: true
+
+  - id: recall
+    title: Craving carbon
+    text_before_acknowledge: |
+      STOP. Customers are complaining. They consider ALL currently
+      cooked balls raw. Mark them raw, they must be cooked again before delivery.
+    color: red
+    acknowledge: true
+
+  - id: power-flicker
+    title: Power flicker — pick a station to lose
+    text_before_acknowledge: |
+      Pick a station (not the dispenser). Mark it disabled for the next 60s.
+    text: |
+      That station is dead until this event ends. Find a workaround.
+    color: red
+    acknowledge: true
+    countdown: 60
+    on_timer:
+      replace_with:
+        type: event
+        title: Power restored
+        color: green
+        text_before_acknowledge: Station is back online.
+        acknowledge: true
+
+  - id: rat-sighting
+    title: Rat in the kitchen!
+    text: |
+      All players: To corner the rat, ALL players must drop everything and get on hands and knees. Then ALL players must touch two walls.
+    color: red
+    acknowledge: true
+    countdown: 45
+    complete: true
+    on_timer:
+      stat_change: { score: -7 }

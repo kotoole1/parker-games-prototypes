@@ -1,0 +1,51 @@
+# Burger Joint v2 — rebuilt around ping-pong-ball ingredients and the
+# minimal-playtest station model. All orders need chop + cook + plate.
+title: "Burger Joint"
+duration: 300
+stats:
+  - { name: tips, label: "Tips", initial: 0 }
+queues:
+  - id: orders
+    size: 4
+    on_full: lose_points
+    on_full_points: 3
+    start_with:
+      from: burger-joint-orders.yaml
+      cards: [classic-burger, cheese-burger]
+  - id: events
+    size: 2
+    on_full: drop
+rules:
+  - icon_row: [red, Beef, arrow, CHOP, arrow, COOK]
+  - icon_row: [white, Bun]
+  - icon_row: [green, Veggie, arrow, CHOP, arrow, COOK]
+  - icon_row: [yellow, Cheese, arrow, CHOP]
+  - text: "Chop 30s · Cook 60s · Wash 10s"
+  - text: "Cheese tips extra"
+triggers:
+  - kind: interval
+    every: 18
+    deck: burger-joint-orders.yaml
+    queue: orders
+  - kind: button
+    label: "Spawn order"
+    deck: burger-joint-orders.yaml
+    queue: orders
+  - kind: button
+    label: "Spawn event"
+    deck: [simple-fires.yaml, simple-obstacles.yaml, simple-quests.yaml]
+    queue: events
+  # Auto-spawn events on a timer.
+  # - kind: interval
+  #   every: 50
+  #   deck: [simple-fires.yaml, simple-obstacles.yaml]
+  #   queue: events
+  # - kind: interval
+  #   every: 55
+  #   deck: simple-quests.yaml
+  #   queue: events
+  # Advanced
+  # - kind: interval
+  #   every: 90
+  #   deck: [advanced-fires.yaml, advanced-obstacles.yaml, advanced-quests.yaml]
+  #   queue: events
